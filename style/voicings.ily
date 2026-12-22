@@ -29,7 +29,7 @@
      (diminished ((0 0) (6 -1)) ((0 0) (2 -1/2)))))
 
 %% Every position of a voicing whose lowest note lies between LOW and HIGH,
-%% in half steps from middle C. The top note is never below the C under middle
+%% in half steps from middle C. The top note is never below the D under middle
 %% C, since a 3rd down there sounds muddy.
 #(define (voicing-choices root type table low high)
    (let ((base (ly:pitch-transpose root
@@ -44,7 +44,7 @@
                                   (ly:make-pitch octave (car d) (cadr d))) #f))
                           position)))
              (and (<= low (half-steps (car notes)) high)
-                  (>= (half-steps (last notes)) -12)
+                  (>= (half-steps (last notes)) -10)
                   notes)))
          (assq-ref table type)))
       '(-3 -2 -1 0))))
