@@ -4,7 +4,7 @@ SHEETS := $(patsubst sheets/%.ly,pdf/%.pdf,$(wildcard sheets/*.ly))
 
 all: $(SHEETS)
 
-pdf/%.pdf: sheets/%.ly style/realbook.ily
+pdf/%.pdf: sheets/%.ly $(wildcard style/*.ily)
 	@mkdir -p pdf
 	$(LILYPOND) --loglevel=WARN -I $(CURDIR)/style -I $(CURDIR)/fonts -o pdf/$* $<
 

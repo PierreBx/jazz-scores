@@ -69,10 +69,12 @@ rbExceptions = {
   <c e g b d'>1-\markup "Maj9"
   <c es g bes d'>1-\markup "–9"
   <c e g bes>1-\markup "7"
-  <c e g bes des'>1-\markup "7(♭9)"
+  <c e g bes des'>1-\markup \concat { "7" \fontsize #-2.5 "(♭9)" }
   <c e g bes d' a'>1-\markup "13"
   <c e g a>1-\markup "6"
   <c es g a>1-\markup "–6"
+  <c es ges bes>1-\markup \concat { "–7" \fontsize #-2.5 "(♭5)" }
+  <c es ges beses>1-\markup "°7"
 }
 
 %% --- Text blocks -----------------------------------------------------------
