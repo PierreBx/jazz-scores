@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blues practice book</title>
+<meta name="claude:search" content="A jazz piano practice book for the blues, in the handwritten style of a Real Book. Pick one of ten 12-bar blues grids and a key, read its scales, left-hand voicings and advice, and play along with a walking double bass and swing drums at any tempo. Blue header, white manuscript paper. Similar to a play-along or backing-track app such as iReal Pro.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p id="book">Blues practice book</p>
+  <nav id="nav" class="scroll" aria-label="Pages"></nav>
+</header>
+<main>
+  <section id="top" class="band">
+    <div class="wrap">
+      <div id="head">
+        <div><h1 id="title">Loading</h1><p id="level"></p></div>
+        <div id="keys" role="group" aria-label="Key"></div>
+      </div>
+      <div id="grid" class="paper"></div>
+      <p id="hint">Tap a bar to start from it.</p>
+    </div>
+  </section>
+  <div id="body" class="wrap"></div>
+</main>
+<footer class="wrap">
+  <p>Double bass: Meatbass by Karoryfer. Drums: Virtuosity Drums by Versilian Studios, played by Austin McMahon. Both CC0. Lettering: Petaluma Script by Steinberg, <a href="OFL.txt">SIL Open Font License</a>.</p>
+</footer>
+<section id="player" aria-label="Bass and drums">
+  <div class="wrap">
+    <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M7 4l13 8-13 8z"/></svg></button>
+    <div id="now" aria-live="off"><strong id="chord">Bass and drums</strong><span id="next">Ready</span></div>
+    <div id="tempo">
+      <button id="slower" type="button" aria-label="5 slower">−</button>
+      <label><output id="bpm">120</output><span>bpm</span>
+        <input id="speed" type="range" min="40" max="260" step="1" value="120" aria-label="Tempo"></label>
+      <button id="faster" type="button" aria-label="5 faster">+</button>
+    </div>
+    <button id="more" type="button" aria-expanded="false" aria-controls="mixer">Mixer</button>
+    <div id="mixer" hidden>
+      <label>Feel
+        <select id="feel"><option value="swing">Swing</option><option value="slow">Slow blues</option><option value="shuffle">Shuffle</option></select></label>
+      <label>Bars
+        <select id="loop"><option value="0-12">All 12</option><option value="0-4">1 to 4</option><option value="4-8">5 to 8</option><option value="8-12">9 to 12</option></select></label>
+      <label>Bass <input id="bass" type="range" min="0" max="100" value="75"></label>
+      <label>Drums <input id="drums" type="range" min="0" max="100" value="75"></label>
+    </div>
+  </div>
+</section>
+<script src="band.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
