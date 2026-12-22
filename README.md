@@ -20,5 +20,6 @@ make
 - `style/realbook.ily`: the shared handwritten look, included by every sheet
 - `style/grid.ily`: chord grids, written once in C and printed as numerals or in any key
 - `style/scales.ily`: chord scales, with blue notes in blue and avoid notes in red
+- `style/voicings.ily`: left-hand shells and rootless voicings, linked from chord to chord (Swing Blues so far)
 - `fonts/`: Petaluma and Petaluma Script by Steinberg, under the [SIL Open Font License](fonts/OFL.txt)
 - `pdf/`: the engraved sheets

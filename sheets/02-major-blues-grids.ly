@@ -2,6 +2,7 @@
 \include "realbook.ily"
 \include "grid.ily"
 \include "scales.ily"
+\include "voicings.ily"
 
 %% Each progression is written once, in C. The numerals and the other keys
 %% are derived from it.
@@ -216,31 +217,61 @@ scalesFive = #'(
 
 \gridNumerals \gridThree
 \markup \vspace #1
+\markup \note "SOLO" \wordwrap {
+  Two ways to improvise, and good players mix them. The first is one blues
+  scale, that of I, over everything: best in bars 1 to 4, 7 and 11. The
+  second is to follow each chord: best in bar 6 and bars 8 to 10, where the
+  harmony moves. Start by landing on the 3rd of each new chord on beat 1.
+}
 \markup \note "SCALES" \wordwrap {
-  New here: the diminished scale (whole step, half step) on ♯IV°7, Phrygian
-  dominant on VI7, which carries the ♭2 and ♭6 that lead to II, and Dorian
-  on II–7.
+  The diminished scale (whole step, half step) on ♯IV°7, Phrygian dominant
+  on VI7, which carries the ♭2 and ♭6 that lead to II, and Dorian on II–7.
 }
 \markup \note \with-color #blue-colour "BLUE NOTES" \wordwrap {
-  ♯IV°7 is the bluesiest chord of the grid: its root is the ♭5 of the key
-  and its °7 is the ♭3. Both are chord tones, so hold them.
+  The ♭3 and ♭5 of the key, added only on I7 and IV7, where they sound best.
+  ♯IV°7 already contains both: its root is the ♭5 and its °7 is the ♭3, so
+  there you can hold them.
 }
 \markup \note \with-color #red-colour "AVOID" \wordwrap {
   The 4th on every 7th chord. Dorian and diminished have none. The ♭2 and ♭6
   on VI7 are not avoid notes: a dominant that resolves wants that tension.
 }
+\markup \note "LEFT HAND" \wordwrap {
+  Shells are the root with the 7th or the 3rd. They carry the bass, so use
+  them when you play alone. Rootless voicings have the 3rd or 7th at the
+  bottom, then the 9th with the 13th or 5th (♭9 and ♭13 on VI7; ♯IV°7 is
+  the plain chord). Use them with a bass player.
+}
+\markup \note "PRACTISE" \wordwrap {
+  Shells alone, then rootless alone, until you no longer read them. Next,
+  shells in the left hand with rootless an octave higher in the right. Last,
+  solo over the shells. Then replace the whole notes with a rhythm: beat 1
+  and the “and” of 2.
+}
 
 \pageBreak
-\markup \sheet-title "SWING BLUES" "(SCALES IN C, F AND G)" "SOLO PIANO"
-\scaleLegend
+\markup \sheet-title "SWING BLUES" "(SCALES AND VOICINGS IN C)" "SOLO PIANO"
+\clearScaleLegend
 \gridIn "C" c \gridThree
-\scalesIn c \chordsThree \scalesThree
+\clearScalesIn c \chordsThree \scalesThree #'(1 2)
 \noPageBreak
+\voicingsIn c \gridThree \chordsThree \scalesThree
+
+\pageBreak
+\markup \sheet-title "SWING BLUES" "(SCALES AND VOICINGS IN F)" "SOLO PIANO"
+\clearScaleLegend
 \gridIn "F" f \gridThree
-\scalesIn f \chordsThree \scalesThree
+\clearScalesIn f \chordsThree \scalesThree #'(1 2)
 \noPageBreak
+\voicingsIn f \gridThree \chordsThree \scalesThree
+
+\pageBreak
+\markup \sheet-title "SWING BLUES" "(SCALES AND VOICINGS IN G)" "SOLO PIANO"
+\clearScaleLegend
 \gridIn "G" g \gridThree
-\scalesIn g \chordsThree \scalesThree
+\clearScalesIn g \chordsThree \scalesThree #'(1 2)
+\noPageBreak
+\voicingsIn g \gridThree \chordsThree \scalesThree
 
 %% ----------------------------------------------------------------------
 

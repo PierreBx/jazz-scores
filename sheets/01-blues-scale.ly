@@ -133,10 +133,11 @@ chorusLH = {
   }
 }
 \markup \tip \wordwrap { It is the minor pentatonic scale (1 ♭3 4 5 ♭7) plus one
-  passing note between 4 and 5: the “blue note”. }
-\markup \tip \wordwrap { The ♭3 rubs against the major 3rd of the chord underneath
-  (E♭ against the E of C7). That clash is the blues sound, so do not correct it. }
-\markup \tip \wordwrap { The blue note is written ♯4 going up and ♭5 going down. When
+  passing note between 4 and 5. }
+\markup \tip \wordwrap { It has two blue notes, ♭3 and ♭5. The ♭3 rubs against the major
+  3rd of the chord underneath (E♭ against the E of C7). That clash is the blues
+  sound, so do not correct it. }
+\markup \tip \wordwrap { The ♭5 is written ♯4 going up and ♭5 going down. When
   that would give an awkward name such as C♭ or a double flat, this sheet uses the
   simpler one. }
 
@@ -153,7 +154,7 @@ chorusLH = {
 \markup \tip \wordwrap { The dash is where the hand moves. Come down with the same
   fingers in reverse. }
 \markup \tip \wordwrap { White-key roots move at the 5th. Black-key roots, and B, move
-  around the blue note, which is always a white key there. }
+  around the ♭5, which is always a white key there. }
 
 \markup \vspace #0.5
 \markup \heading "C" "HOW TO PRACTISE"

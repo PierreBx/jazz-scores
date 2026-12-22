@@ -98,14 +98,23 @@
          (ly:error "No chord name for ~a" steps))))
 
 %% One bar: the notes (stemless) and the degrees below.
-#(define (scale-bar chord type tonic)
+%% With clear?, chord tones are solid, the other notes hollow, and the 3rd and
+%% 7th are boxed; blue notes outside the scale are added only with blues?.
+#(define* (scale-bar chord type tonic #:optional (clear? #f) (blues? #t))
    (let* ((pitches (map (lambda (m) (ly:music-property m 'pitch))
                      (extract-named-music chord 'NoteEvent)))
           (low (ly:pitch-transpose (car pitches)
                  (ly:make-pitch (- (ly:pitch-octave (car pitches))) 0 0)))
           (root (if (>= (half-steps low) 11) ; B goes below middle C
                     (ly:pitch-transpose low (ly:make-pitch -1 0 0)) low))
-          (notes (scale-notes root type tonic))
+          (notes (filter (lambda (n) (or blues? (not (fifth n))))
+                   (scale-notes root type tonic)))
+          (class (lambda (p) (modulo (half-steps p) 12)))
+          (chord-tone? (lambda (n)
+                         (memv (class (first n)) (map class pitches))))
+          (guide? (lambda (n)
+                    (and clear? (chord-tone? n)
+                         (member (second n) '("3" "♭3" "7" "♭7" "°7")))))
           (dur (ly:make-duration 2 0 (/ 4 (length notes))))
           (title #{ \markup \concat {
                       \fontsize #1.5 { #(rb-root root #f) #(chord-suffix pitches) }
@@ -118,7 +127,9 @@
                (let* ((colour (cond ((third n) blue-colour) ((fourth n) red-colour)
                                 (else black)))
                       (size (if (fifth n) -2 0))
+                      (hollow? (and clear? (not (fifth n)) (not (chord-tone? n))))
                       (m #{ \tweak color #colour \tweak font-size #size
+                            \tweak duration-log #(if hollow? 1 2)
                             \tweak Accidental.color #colour
                             \tweak Accidental.font-size #size
                             $(make-music 'NoteEvent 'pitch (first n) 'duration dur
@@ -133,7 +144,11 @@
                                        (string-append "(" (second n) ")") (second n)))
                             (colour (cond ((fourth n) red-colour) ((third n) blue-colour)
                                       (else black))))
-                        #{ \markup \with-color #colour #label #})))
+                        (if (guide? n)
+                            #{ \markup \with-color #colour
+                               \override #'(box-padding . 0.25)
+                               \override #'(thickness . 1.6) \box #label #}
+                            #{ \markup \with-color #colour #label #}))))
          notes)))))
 
 %% One line of scales.
@@ -176,18 +191,34 @@
      (if (= lines 1) (list lst)
          (cons (take lst first-line) (split-lines (drop lst first-line))))))
 
+%% Chords in C moved to the key of TONIC, checked against their scale types.
+#(define (chords-in tonic chords types)
+   (let ((events (extract-named-music (ly:music-deep-copy chords) 'EventChord)))
+     (if (not (= (length events) (length types)))
+         (ly:error "~a chords but ~a scales" (length events) (length types)))
+     (map (lambda (e) (ly:music-transpose e tonic)) events)))
+
+#(define (add-scale-lines bars)
+   (for-each (lambda (line)
+               (add-music #{ \noPageBreak #})
+               (add-score (scale-line line)))
+     (split-lines bars)))
+
 %% \scalesIn tonic chords types: chords in C, one scale type for each.
 scalesIn =
 #(define-void-function (tonic chords types) (ly:pitch? ly:music? list?)
-   (let* ((events (extract-named-music (ly:music-deep-copy chords) 'EventChord))
-          (moved (map (lambda (e) (ly:music-transpose e tonic)) events)))
-     (if (not (= (length events) (length types)))
-         (ly:error "~a chords but ~a scales" (length events) (length types)))
-     (for-each (lambda (line)
-                 (add-music #{ \noPageBreak #})
-                 (add-score (scale-line line)))
-       (split-lines
-        (map (lambda (e t) (scale-bar e t tonic)) moved types)))))
+   (add-scale-lines
+    (map (lambda (e t) (scale-bar e t tonic))
+      (chords-in tonic chords types) types)))
+
+%% \clearScalesIn tonic chords types blues: the same with chord tones and guide
+%% tones marked; BLUES lists the chords (from 1) that take added blue notes.
+clearScalesIn =
+#(define-void-function (tonic chords types blues)
+   (ly:pitch? ly:music? list? list?)
+   (add-scale-lines
+    (map (lambda (e t i) (scale-bar e t tonic #t (memv i blues)))
+      (chords-in tonic chords types) types (iota (length types) 1))))
 
 %% The colour key, under the title of every page of scales.
 scaleLegend = \markup \fontsize #0.6 \line {
@@ -195,4 +226,14 @@ scaleLegend = \markup \fontsize #0.6 \line {
   \with-color #blue-colour "BLUE: blue notes of the key, small when outside the scale."
   \hspace #1.5
   \with-color #red-colour "(RED): avoid notes. Pass through, do not hold."
+}
+
+clearScaleLegend = \markup \override #'(baseline-skip . 2.6) \fontsize #0.6 \column {
+  \line { \hspace #0.5
+    "SOLID: chord tones. HOLLOW: other scale notes."
+    \hspace #1.5 "BOXED: 3rd and 7th, the notes to aim for." }
+  \line { \hspace #0.5
+    \with-color #blue-colour "BLUE: blue notes of the key, small when added to the scale."
+    \hspace #1.5
+    \with-color #red-colour "(RED): avoid notes. Do not hold." }
 }
