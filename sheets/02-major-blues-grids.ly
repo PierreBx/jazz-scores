@@ -1,6 +1,7 @@
 \version "2.25.12"
 \include "realbook.ily"
 \include "grid.ily"
+\include "scales.ily"
 
 %% Each progression is written once, in C. The numerals and the other keys
 %% are derived from it.
@@ -35,6 +36,48 @@ gridFive = \chordmode {
   d1:m7 g:7 c2:maj7 a:7 d:m7 g:7
 }
 
+%% The different chords of grid 1, and a scale for each.
+chordsOne = \chordmode { c1 c:7 f:7 g:7 }
+scalesOne = #'(
+  pentatonic mixolydian mixolydian mixolydian
+)
+
+%% The different chords of grid 2, and a scale for each.
+chordsTwo = \chordmode {
+  c1:7 f:7 g:7
+}
+scalesTwo = #'(
+  mixolydian mixolydian mixolydian
+)
+
+%% The different chords of grid 3, and a scale for each.
+chordsThree = \chordmode {
+  c1:7 f:7 fis:dim7 a:7 d:m7 g:7
+}
+scalesThree = #'(
+  mixolydian mixolydian diminished phrygian-dominant dorian mixolydian
+)
+
+%% The different chords of grid 4, and a scale for each.
+chordsFour = \chordmode {
+  c1:7 f:7 fis:dim7 g:m7 e:m7.5- a:7.9- d:m7 g:7 e:m7 a:7
+}
+scalesFour = #'(
+  mixolydian mixolydian diminished dorian locrian phrygian-dominant
+  dorian mixolydian phrygian phrygian-dominant
+)
+
+%% The different chords of grid 5, and a scale for each.
+chordsFive = \chordmode {
+  c1:maj7 b:m7.5- e:7 a:m7 d:7 g:m7 c:7 f:7 f:m7 bes:7 e:m7 a:7 es:m7
+  aes:7 d:m7 g:7
+}
+scalesFive = #'(
+  ionian locrian phrygian-dominant dorian mixolydian dorian mixolydian
+  mixolydian dorian lydian-dominant dorian phrygian-dominant dorian
+  lydian-dominant dorian mixolydian
+)
+
 %% ----------------------------------------------------------------------
 
 \markup \sheet-title "THREE-CHORD BLUES" "(MAJOR BLUES 1 OF 5)" "BASIC"
@@ -57,13 +100,37 @@ gridFive = \chordmode {
 \markup \note "READING" \wordwrap {
   One box is one bar. A split box is two beats each,
   top left first. The first grid is in numerals: I is the key you are in.
-  A dash means minor, so II–7 is D–7 in C.
+  A dash means minor, so II–7 is D–7 in C. On the scale
+  pages, the numbers under the notes are counted from the root of the chord.
 }
 
 \gridNumerals \gridOne
+\markup \vspace #1
+\markup \note "SCALES" \wordwrap {
+  Major pentatonic on the plain I: five safe notes. Mixolydian on every 7th
+  chord: a major scale with a ♭7.
+}
+\markup \note \with-color #blue-colour "BLUE NOTES" \wordwrap {
+  The blue notes are the ♭3 and ♭5 of the key, and they stay the same over
+  all the chords: E♭ and G♭ in C. Slide them up or down into a neighbour. On
+  IV7 the ♭3 of the key is the ♭7 of the chord, so there you can hold it.
+}
+\markup \note \with-color #red-colour "AVOID" \wordwrap {
+  On a 7th chord, avoid the 4th: it sits a half step above the 3rd and blurs
+  it. Use it to pass between 3 and 5.
+}
+
+\pageBreak
+\markup \sheet-title "THREE-CHORD BLUES" "(SCALES IN C, F AND G)" "SOLO PIANO"
+\scaleLegend
 \gridIn "C" c \gridOne
+\scalesIn c \chordsOne \scalesOne
+\noPageBreak
 \gridIn "F" f \gridOne
+\scalesIn f \chordsOne \scalesOne
+\noPageBreak
 \gridIn "G" g \gridOne
+\scalesIn g \chordsOne \scalesOne
 
 %% ----------------------------------------------------------------------
 
@@ -86,9 +153,31 @@ gridFive = \chordmode {
 }
 
 \gridNumerals \gridTwo
+\markup \vspace #1
+\markup \note "SCALES" \wordwrap {
+  One Mixolydian scale per chord. From I7 to IV7 only one note changes: 3
+  becomes ♭3 of the key (E to E♭ in C). Aim for it in bar 2.
+}
+\markup \note \with-color #blue-colour "BLUE NOTES" \wordwrap {
+  The ♭3 and ♭5 of the key work over all three chords. The ♭3 is at home on
+  IV7. Over V7 both are pure tension, so keep them short.
+}
+\markup \note \with-color #red-colour "AVOID" \wordwrap {
+  The 4th of each chord. On V7 the 4th is the key note itself: landing on it
+  gives the resolution away too early.
+}
+
+\pageBreak
+\markup \sheet-title "QUICK-CHANGE BLUES" "(SCALES IN C, F AND G)" "SOLO PIANO"
+\scaleLegend
 \gridIn "C" c \gridTwo
+\scalesIn c \chordsTwo \scalesTwo
+\noPageBreak
 \gridIn "F" f \gridTwo
+\scalesIn f \chordsTwo \scalesTwo
+\noPageBreak
 \gridIn "G" g \gridTwo
+\scalesIn g \chordsTwo \scalesTwo
 
 %% ----------------------------------------------------------------------
 
@@ -111,9 +200,32 @@ gridFive = \chordmode {
 }
 
 \gridNumerals \gridThree
+\markup \vspace #1
+\markup \note "SCALES" \wordwrap {
+  New here: the diminished scale (whole step, half step) on ♯IV°7, Phrygian
+  dominant on VI7, which carries the ♭2 and ♭6 that lead to II, and Dorian
+  on II–7.
+}
+\markup \note \with-color #blue-colour "BLUE NOTES" \wordwrap {
+  ♯IV°7 is the bluesiest chord of the grid: its root is the ♭5 of the key
+  and its °7 is the ♭3. Both are chord tones, so hold them.
+}
+\markup \note \with-color #red-colour "AVOID" \wordwrap {
+  The 4th on every 7th chord. Dorian and diminished have none. The ♭2 and ♭6
+  on VI7 are not avoid notes: a dominant that resolves wants that tension.
+}
+
+\pageBreak
+\markup \sheet-title "SWING BLUES" "(SCALES IN C, F AND G)" "SOLO PIANO"
+\scaleLegend
 \gridIn "C" c \gridThree
+\scalesIn c \chordsThree \scalesThree
+\noPageBreak
 \gridIn "F" f \gridThree
+\scalesIn f \chordsThree \scalesThree
+\noPageBreak
 \gridIn "G" g \gridThree
+\scalesIn g \chordsThree \scalesThree
 
 %% ----------------------------------------------------------------------
 
@@ -135,9 +247,39 @@ gridFive = \chordmode {
 }
 
 \gridNumerals \gridFour
+\markup \vspace #1
+\markup \note "SCALES" \wordwrap {
+  Think in pairs: V–7 I7 is one scale (Dorian and Mixolydian share their
+  notes). So do II–7 V7. III–7(♭5) VI7(♭9) is a minor II V, with Locrian
+  then Phrygian dominant.
+}
+\markup \note \with-color #blue-colour "BLUE NOTES" \wordwrap {
+  Use them as a colour, not everywhere: strongest on I7, IV7 and ♯IV°7. Over
+  the II V pairs of bars 8 to 12, play the changes and add a blue note at
+  the end of the phrase.
+}
+\markup \note \with-color #red-colour "AVOID" \wordwrap {
+  The 4th on 7th chords, the ♭2 on III–7(♭5), and both ♭2 and ♭6 on III–7,
+  all a half step above a chord tone.
+}
+
+\pageBreak
+\markup \sheet-title "BEBOP BLUES" "(SCALES IN C)" "SOLO PIANO"
+\scaleLegend
 \gridIn "C" c \gridFour
+\scalesIn c \chordsFour \scalesFour
+
+\pageBreak
+\markup \sheet-title "BEBOP BLUES" "(SCALES IN F)" "SOLO PIANO"
+\scaleLegend
 \gridIn "F" f \gridFour
+\scalesIn f \chordsFour \scalesFour
+
+\pageBreak
+\markup \sheet-title "BEBOP BLUES" "(SCALES IN G)" "SOLO PIANO"
+\scaleLegend
 \gridIn "G" g \gridFour
+\scalesIn g \chordsFour \scalesFour
 
 %% ----------------------------------------------------------------------
 
@@ -159,6 +301,36 @@ gridFive = \chordmode {
 }
 
 \gridNumerals \gridFive
+\markup \vspace #1
+\markup \note "SCALES" \wordwrap {
+  Dorian on each II, Mixolydian on most Vs. ♭VII7 and ♭VI7 do not fall a 5th
+  here, so they take Lydian dominant, with a ♯4. At tempo, one scale per II
+  V pair is enough.
+}
+\markup \note \with-color #blue-colour "BLUE NOTES" \wordwrap {
+  Some chords contain them. On ♭III–7 and ♭VI7 both blue notes are in the
+  scale, which makes bar 8 the place for a blues phrase. On II7 the ♭5 of
+  the key is the major 3rd, written ♯.
+}
+\markup \note \with-color #red-colour "AVOID" \wordwrap {
+  The 4th on IMaj7 and on Mixolydian or Phrygian dominant chords, and the ♭2
+  on VII–7(♭5). Lydian dominant raises the 4th, so nothing is left to avoid.
+}
+
+\pageBreak
+\markup \sheet-title "BIRD BLUES" "(SCALES IN C)" "SOLO PIANO"
+\scaleLegend
 \gridIn "C" c \gridFive
+\scalesIn c \chordsFive \scalesFive
+
+\pageBreak
+\markup \sheet-title "BIRD BLUES" "(SCALES IN F)" "SOLO PIANO"
+\scaleLegend
 \gridIn "F" f \gridFive
+\scalesIn f \chordsFive \scalesFive
+
+\pageBreak
+\markup \sheet-title "BIRD BLUES" "(SCALES IN G)" "SOLO PIANO"
+\scaleLegend
 \gridIn "G" g \gridFive
+\scalesIn g \chordsFive \scalesFive

@@ -34,7 +34,7 @@
                          chords)))
        (drop-right edges 1) (cdr edges))))
 
-#(define grid-half-height 4.1)
+#(define grid-half-height 3.2)
 
 %% Two chords share a cell: the first goes to the top left corner, the second
 %% to the bottom right one.
@@ -44,8 +44,8 @@
           (width (cdr (ly:stencil-extent (ly:grob-property grob 'stencil) X))))
      (cond ((or (not cell) (< (length cell) 4))
             (cons (if cell (- (+ (car cell) 0.9) x) 0.6) 0))
-           ((eq? grob (third cell)) (cons (- (+ (car cell) 0.7) x) 1.95))
-           (else (cons (- (cadr cell) 0.6 width x) -2.2)))))
+           ((eq? grob (third cell)) (cons (- (+ (car cell) 0.7) x) 1.2))
+           (else (cons (- (cadr cell) 0.6 width x) -1.5)))))
 
 %% The row's outline, plus a diagonal in every cell that holds two chords.
 #(define (grid-row-stencil grob)
@@ -75,9 +75,9 @@
          \override BarLine.X-extent = #'(0 . 0)
          \override InstrumentName.self-alignment-X = #RIGHT
          \override InstrumentName.padding = 1.2
-         \override StaffSymbol.line-positions = #'(-8.2 8.2)
+         \override StaffSymbol.line-positions = #'(-6.4 6.4)
          \override StaffSymbol.stencil = #grid-row-stencil
-         \override BarLine.bar-extent = #'(-4.1 . 4.1)
+         \override BarLine.bar-extent = #'(-3.2 . 3.2)
        } <<
          \new ChordNames \with {
            \remove "Axis_group_engraver" % the names belong to the row
@@ -118,11 +118,14 @@ gridRows = {
 
 \paper {
   tagline = ##f
-  system-system-spacing = #'((basic-distance . 8.2) (minimum-distance . 8.2)
+  top-margin = 8\mm
+  bottom-margin = 6\mm
+  page-breaking = #ly:minimal-breaking
+  system-system-spacing = #'((basic-distance . 6.4) (minimum-distance . 6.4)
                              (padding . -10) (stretchability . 0))
-  score-system-spacing = #'((basic-distance . 11.2) (minimum-distance . 11.2)
-                            (padding . 0) (stretchability . 0))
-  markup-system-spacing = #'((basic-distance . 6) (padding . 3.2))
+  score-system-spacing = #'((basic-distance . 5) (minimum-distance . 5)
+                            (padding . 1.1) (stretchability . 0))
+  markup-system-spacing = #'((basic-distance . 6) (padding . 2.2))
 }
 
 gridNumerals =
@@ -139,6 +142,6 @@ gridIn =
    (interpret-markup layout props
      #{ \markup \line {
           \hspace #0.5
-          \fontsize #1 \pad-to-box #'(0 . 13) #'(0 . 1) #label
+          \fontsize #1 \pad-to-box #'(0 . 15.5) #'(0 . 1) #label
           \override #'(baseline-skip . 2.8) \fontsize #1.2
-          \override #'(line-width . 88) #text } #}))
+          \override #'(line-width . 86) #text } #}))
