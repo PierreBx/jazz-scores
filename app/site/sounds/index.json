@@ -1,0 +1,163 @@
+{
+ "bass": [
+  {
+   "midi": 26.8,
+   "files": [
+    "bass-eb1-1.mp3",
+    "bass-eb1-2.mp3"
+   ]
+  },
+  {
+   "midi": 30,
+   "files": [
+    "bass-gb1-1.mp3",
+    "bass-gb1-2.mp3"
+   ]
+  },
+  {
+   "midi": 33,
+   "files": [
+    "bass-a1-1.mp3",
+    "bass-a1-2.mp3"
+   ]
+  },
+  {
+   "midi": 36,
+   "files": [
+    "bass-c2-1.mp3",
+    "bass-c2-2.mp3"
+   ]
+  },
+  {
+   "midi": 39,
+   "files": [
+    "bass-eb2-1.mp3",
+    "bass-eb2-2.mp3"
+   ]
+  },
+  {
+   "midi": 42,
+   "files": [
+    "bass-gb2-1.mp3",
+    "bass-gb2-2.mp3"
+   ]
+  },
+  {
+   "midi": 45,
+   "files": [
+    "bass-a2-1.mp3",
+    "bass-a2-2.mp3"
+   ]
+  },
+  {
+   "midi": 48,
+   "files": [
+    "bass-c3-1.mp3",
+    "bass-c3-2.mp3"
+   ]
+  },
+  {
+   "midi": 51,
+   "files": [
+    "bass-eb3-1.mp3",
+    "bass-eb3-2.mp3"
+   ]
+  }
+ ],
+ "drums": {
+  "ride": [
+   [
+    "ride-1-1.mp3",
+    "ride-1-2.mp3"
+   ],
+   [
+    "ride-2-1.mp3",
+    "ride-2-2.mp3"
+   ],
+   [
+    "ride-3-1.mp3",
+    "ride-3-2.mp3"
+   ]
+  ],
+  "crash": [
+   [
+    "crash-1-1.mp3"
+   ],
+   [
+    "crash-2-1.mp3"
+   ]
+  ],
+  "pedal": [
+   [
+    "pedal-1-1.mp3",
+    "pedal-1-2.mp3"
+   ],
+   [
+    "pedal-2-1.mp3",
+    "pedal-2-2.mp3"
+   ]
+  ],
+  "hat": [
+   [
+    "hat-1-1.mp3",
+    "hat-1-2.mp3"
+   ],
+   [
+    "hat-2-1.mp3",
+    "hat-2-2.mp3"
+   ]
+  ],
+  "kick": [
+   [
+    "kick-1-1.mp3",
+    "kick-1-2.mp3"
+   ],
+   [
+    "kick-2-1.mp3",
+    "kick-2-2.mp3"
+   ]
+  ],
+  "snare": [
+   [
+    "snare-1-1.mp3",
+    "snare-1-2.mp3"
+   ],
+   [
+    "snare-2-1.mp3",
+    "snare-2-2.mp3"
+   ],
+   [
+    "snare-3-1.mp3",
+    "snare-3-2.mp3"
+   ],
+   [
+    "snare-4-1.mp3",
+    "snare-4-2.mp3"
+   ]
+  ],
+  "stick": [
+   [
+    "stick-1-1.mp3"
+   ],
+   [
+    "stick-2-1.mp3"
+   ]
+  ],
+  "hightom": [
+   [
+    "hightom-1-1.mp3"
+   ],
+   [
+    "hightom-2-1.mp3"
+   ]
+  ],
+  "lowtom": [
+   [
+    "lowtom-1-1.mp3"
+   ],
+   [
+    "lowtom-2-1.mp3"
+   ]
+  ]
+ }
+}

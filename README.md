@@ -17,11 +17,17 @@ pip install -r requirements.txt
 make
 ```
 
+`make app` also needs poppler and Pillow. It builds the practice app in
+`app/site/`, which shows the same music and plays bass and drums for every grid.
+
 - `sheets/`: one LilyPond source per sheet
 - `style/realbook.ily`: the shared handwritten look, included by every sheet
 - `style/grid.ily`: chord grids, written once in C and printed as numerals or in any key
 - `style/scales.ily`: chord scales, with blue notes in blue and avoid notes in red
-- `style/voicings.ily`: left-hand shells and rootless voicings, linked from chord to chord (Swing Blues so far)
+- `style/voicings.ily`: left-hand shells and rootless voicings, linked from chord to chord (on the Swing Blues sheet, and for every grid in the app)
 - `style/outside.ily`: outside scales and licks, with outside notes in purple and the landing note boxed
+- `app/build.py`: turns the sheets into the app's music and texts
+- `app/samples.py`: fetches and trims the bass and drum recordings, both CC0
+- `app/site/`: the app; `band.js` writes the bass lines and drum parts, `player.js` plays them
 - `fonts/`: Petaluma and Petaluma Script by Steinberg, under the [SIL Open Font License](fonts/OFL.txt)
 - `pdf/`: the engraved sheets
