@@ -54,7 +54,8 @@ gridFive = \chordmode {
 }
 
 \markup \note "READING" \wordwrap {
-  One box is one bar, and a dash means minor. Numerals are counted from the
+  One box is one bar, and a dash means minor. A split box is two beats each,
+  top left first. Numerals are counted from the
   major scale, so ♭VI in C minor is A♭ and ♭III is E♭.
 }
 

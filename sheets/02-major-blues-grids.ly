@@ -55,7 +55,8 @@ gridFive = \chordmode {
 }
 
 \markup \note "READING" \wordwrap {
-  One box is one bar. The first grid is in numerals: I is the key you are in.
+  One box is one bar. A split box is two beats each,
+  top left first. The first grid is in numerals: I is the key you are in.
   A dash means minor, so II–7 is D–7 in C.
 }
 
