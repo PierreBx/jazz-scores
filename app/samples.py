@@ -34,8 +34,6 @@ KIT = {
     "crash": (3.0, OH, "crash/{m}_crash_crash_vl1_rr1 crash/{m}_crash_crash_vl2_rr1"),
     "pedal": (0.5, OH, "hh/{m}_hh_pedal_vl1_rr1/hh/{m}_hh_pedal_vl1_rr2"
               " hh/{m}_hh_pedal_vl2_rr1/hh/{m}_hh_pedal_vl2_rr2"),
-    "hat": (0.5, OH, "hh/{m}_hh_closed_vl2_rr1/hh/{m}_hh_closed_vl2_rr2"
-            " hh/{m}_hh_closed_vl3_rr1/hh/{m}_hh_closed_vl3_rr2"),
     "kick": (0.7, [("oh", 1), ("kickmic", 1.5)],
              "kick/{m}_kick_snoff_vl1_rr1/kick/{m}_kick_snoff_vl1_rr2"
              " kick/{m}_kick_snoff_vl2_rr1/kick/{m}_kick_snoff_vl2_rr2"),
