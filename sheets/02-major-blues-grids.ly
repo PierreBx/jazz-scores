@@ -96,6 +96,11 @@ scalesFive = #'(
   I7 in bar 4
   is the signpost: its ♭7 pulls down into the 3rd of IV.
 }
+\markup \note "LISTEN" \wordwrap {
+  Memphis Minnie and Kansas Joe McCoy, “When the Levee Breaks” (1929).
+  Robert Johnson, “Walking Blues” (1936). Billie Holiday, “Billie’s Blues”
+  (1936). All three hold V through bars 9 and 10.
+}
 
 \markup \note "READING" \wordwrap {
   One box is one bar. A split box is two beats each,
@@ -151,6 +156,11 @@ scalesFive = #'(
   the blues sound. IV7 comes early, in bar 2 (the quick change). Bar 10
   steps down from V7 to IV7, and V7 in bar 12 turns the form around.
 }
+\markup \note "LISTEN" \wordwrap {
+  Robert Johnson, “Sweet Home Chicago” (1936). Bo Diddley, “Before You
+  Accuse Me” (1957). Elmore James, “The Sky Is Crying” (1959), slow enough
+  to hear every change.
+}
 
 \gridNumerals \gridTwo
 \markup \vspace #1
@@ -198,6 +208,11 @@ scalesFive = #'(
   II. In bar 6, ♯IV°7 is IV7 with its root raised a half step: the bass
   climbs IV, ♯IV, then lands on the 5th of I7.
 }
+\markup \note "LISTEN" \wordwrap {
+  Duke Ellington, “Jeep’s Blues”, on “Ellington at Newport” (1956).
+  Thelonious Monk, “Blue Monk” (1954), with the diminished chord in bar 6.
+  Oscar Peterson, “C Jam Blues”, on “Night Train” (1962).
+}
 
 \gridNumerals \gridThree
 \markup \vspace #1
@@ -244,6 +259,11 @@ scalesFive = #'(
   Dominants get their own II: V–7 I7 leads to IV in bar 4, and III–7(♭5)
   VI7(♭9) leads to II in bar 8. In bar 11, III–7 stands in for I. The last
   two bars are the III VI II V turnaround.
+}
+\markup \note "LISTEN" \wordwrap {
+  Charlie Parker, “Billie’s Bounce” (1945). Thelonious Monk, “Straight, No
+  Chaser” (1951). Sonny Rollins with John Coltrane, “Tenor Madness” (1956),
+  with Red Garland on piano.
 }
 
 \gridNumerals \gridFour
@@ -298,6 +318,11 @@ scalesFive = #'(
   I is now a Maj7. Bars 2 to 4 are a chain of II V pairs falling to IV in
   bar 5. Then the pairs slide down: IV–7 ♭VII7, III–7 VI7, ♭III–7 ♭VI7, and
   II–7 in bar 9. Keep bars 1, 5 and 9 in view: I, IV and II are the pillars.
+}
+\markup \note "LISTEN" \wordwrap {
+  Charlie Parker, “Blues for Alice” (1951). Kenny Burrell and John Coltrane,
+  “Freight Trane” (1958), written by its pianist, Tommy Flanagan: from bar 5
+  it is very close to this grid.
 }
 
 \gridNumerals \gridFive

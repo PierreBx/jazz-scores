@@ -95,6 +95,11 @@ scalesFive = #'(
   V–7 has no leading note, so bar 9 floats instead of pulling home. The blues
   scale of the key fits everywhere.
 }
+\markup \note "LISTEN" \wordwrap {
+  Otis Rush, “Double Trouble” (1958). J.J. Johnson, “Minor Blues”, on “Proof
+  Positive” (1964). Johnny Winter, “Life Is Hard”, on “Let Me In” (1991).
+  Listen for the minor V in bar 9.
+}
 
 \markup \note "READING" \wordwrap {
   One box is one bar, and a dash means minor. A split box is two beats each,
@@ -149,6 +154,11 @@ scalesFive = #'(
   borrowed from harmonic minor, so its 3rd is the leading note. On ♭VI7,
   play the ♭7 as a ♯4 of the key: it resolves up to 5.
 }
+\markup \note "LISTEN" \wordwrap {
+  John Coltrane, “Mr. P.C.” (1959), fast, and “Equinox” (1960), slow. B.B.
+  King, “The Thrill Is Gone” (1969): the same move from ♭VI to V in a soul
+  setting.
+}
 
 \gridNumerals \gridTwo
 \markup \vspace #1
@@ -187,14 +197,17 @@ scalesFive = #'(
 }
 \markup \note "HISTORY" \wordwrap {
   In the 1950s, players brought bebop’s II V into the minor form, as they
-  had done with the major blues. For the mood, listen to Dizzy Gillespie’s
-  “Birk’s Works” (1951), a
-  minor blues in F minor.
+  had done with the major blues.
 }
 \markup \note "HARMONY" \wordwrap {
   The minor II V has its own colours: II–7(♭5), then V7(♭9). Both share the
   ♭6 of the key (A♭ in C minor). In bar 4, I7(♭9) is
   the dominant of IV–7: the minor 3rd turns major and leads there.
+}
+\markup \note "LISTEN" \wordwrap {
+  Dizzy Gillespie, “Birks’ Works” (1951). Art Farmer and Gigi Gryce, “Blue
+  Lights”, on “When Farmer Met Gryce” (1955), with Freddie Redd on piano.
+  Both bring II V into the minor blues.
 }
 
 \gridNumerals \gridThree
@@ -242,6 +255,11 @@ scalesFive = #'(
   ♭VI, II, V, I. Bars 6 and 7 are a II V I in the relative major (E♭ in C
   minor). Bars 2 and 4 use minor II V pairs, to I and to IV.
 }
+\markup \note "LISTEN" \wordwrap {
+  Two close cousins rather than this exact grid. Miles
+  Davis, “Solar” (1954): twelve bars in C minor, moving through other keys.
+  Cannonball Adderley, “Autumn Leaves” (1958): the same cycle of 4ths.
+}
 
 \gridNumerals \gridFour
 \markup \vspace #1
@@ -288,15 +306,19 @@ scalesFive = #'(
 }
 \markup \note "HISTORY" \wordwrap {
   A study grid that brings Parker’s side-slips and Tadd Dameron’s “Lady
-  Bird” turnaround into the minor blues. For an early minor blues with
-  adventurous harmony, listen to John Carisi’s “Israel”, recorded by Miles
-  Davis in 1949.
+  Bird” turnaround into the minor blues.
 }
 \markup \note "HARMONY" \wordwrap {
   Tritone substitution: ♯IV7 replaces I7 in bar 4, and ♭II7 follows V7 in
   bar 10. Each falls a half step to its target. In bar 8, ♭III–7 ♭VI7 is a
   II V a half step above bar 9. The turnaround is I ♭III ♭VI ♭II. I–6 is the
   resting chord.
+}
+\markup \note "LISTEN" \wordwrap {
+  Miles Davis, “Israel” (1949), and the Bill Evans Trio’s version on
+  “Explorations” (1961): a minor blues that uses the same turnaround. Tadd
+  Dameron, “Lady Bird” (1948): not a blues, but the source of that
+  turnaround.
 }
 
 \gridNumerals \gridFive
